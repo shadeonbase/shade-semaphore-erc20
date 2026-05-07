@@ -1,0 +1,64 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/shade-semaphore-verify-rs",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.90"
+license = "MIT"
+repository = "https://github.com/shadeonbase/shade-semaphore-erc20"
+authors = ["The SHADE Project <dev@shadeonbase.com>"]
+
+[workspace.dependencies]
+# async / runtime
+tokio = { version = "1.41", features = ["full"] }
+async-trait = "0.1"
+futures-util = "0.3"
+
+# http / middleware
+axum = "0.7"
+tower = "0.5"
+tower-http = { version = "0.6", features = ["trace"] }
+http = "1"
+http-body-util = "0.1"
+
+# arkworks (BN254 + Groth16, snarkjs-compatible)
+ark-bn254 = "0.5"
+ark-groth16 = { version = "0.5", default-features = false }
+ark-ec = { version = "0.5", default-features = false }
+ark-ff = { version = "0.5", default-features = false }
+ark-serialize = { version = "0.5", default-features = false }
+ark-std = { version = "0.5", default-features = false }
+
+# alloy (state root oracle)
+alloy = { version = "0.8", features = ["provider-http", "rpc-types-eth", "json-rpc"] }
+alloy-primitives = "0.8"
+
+# cache / data
+moka = { version = "0.12", features = ["future"] }
+num-bigint = "0.4"
+num-traits = "0.2"
+
+# serde / json
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# error / logging
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# misc
+hex = "0.4"
+anyhow = "1"
+
+# dev-dependencies
+hyper = "1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
